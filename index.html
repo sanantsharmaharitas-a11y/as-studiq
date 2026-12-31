@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AS STUDIQ</title>
+<style>
+:root{--bg:#eef5fc;--card:#ffffff;--ink:#16324f;--muted:#6b87a3;--blue:#4a90d9;--blue2:#2f6fb3;--soft:#dcecfb;--line:#d7e6f5;--good:#2eaa6b;--warn:#e8a13a;--bad:#e05252;--shadow:0 6px 24px rgba(47,111,179,.10);--radius:18px}
+body.dark{--bg:#0d1b2a;--card:#16283d;--ink:#e8f2fb;--muted:#9db8d2;--blue:#6db1ec;--blue2:#8fc3f2;--soft:#1e3a57;--line:#24425f;--shadow:0 6px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label{font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin:12px 0 5px}
+a{color:var(--blue2);text-decoration:none}
+#app{max-width:760px;margin:0 auto;padding:0 14px 118px}
+header.top{position:sticky;top:0;z-index:40;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px 2px 10px}
+header.top .ttl{font-weight:800;font-size:18px;letter-spacing:.4px}
+header.top .sp{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--blue2);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:var(--shadow)}
+.iconbtn svg{width:20px;height:20px}
+.pillbtn{height:40px;padding:0 13px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--blue2);font-weight:700;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:18px 0 8px}h3{font-size:15.5px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13.5px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+@media(max-width:420px){.grid3{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.stat .n{font-size:24px;font-weight:800;color:var(--blue2)}
+.stat .l{font-size:12px;color:var(--muted);font-weight:600}
+.btn{background:var(--blue);color:#fff;border:none;border-radius:14px;padding:13px 18px;font-weight:700;font-size:15px;width:100%}
+.btn:active{background:var(--blue2)}
+.btn.ghost{background:var(--soft);color:var(--blue2)}
+.btn.small{width:auto;padding:8px 14px;font-size:13.5px;border-radius:11px}
+.btn.danger{background:#fbe3e3;color:var(--bad)}
+body.dark .btn.danger{background:#3d2226}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tag{display:inline-block;background:var(--soft);color:var(--blue2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.tag.good{background:#dcf3e7;color:#1d7a4a}.tag.warn{background:#fbeed3;color:#9a6a14}.tag.bad{background:#fbe0e0;color:#b33737}
+body.dark .tag.good{background:#173b2a;color:#7fd6a8}body.dark .tag.warn{background:#3d3016;color:#f0c877}body.dark .tag.bad{background:#3d2226;color:#f09a9a}
+.bar{height:9px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s}
+.item{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+.item .acts{display:flex;flex-direction:column;gap:6px}
+.mini{border:1px solid var(--line);background:var(--bg);color:var(--blue2);border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:700}
+.mini.red{color:var(--bad)}
+.check{width:26px;height:26px;flex:0 0 26px;border-radius:9px;border:2px solid var(--blue);background:var(--card);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0}
+.check.done{background:var(--good);border-color:var(--good)}
+.doneTxt{text-decoration:line-through;color:var(--muted)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);display:flex;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(47,111,179,.10)}
+nav.bottom button{flex:1;min-width:0;background:none;border:none;color:var(--muted);font-size:9.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 1px;border-radius:12px}
+nav.bottom button svg{width:21px;height:21px}
+nav.bottom button.on{color:var(--blue2);background:var(--soft)}
+nav.bottom button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#fab{position:fixed;right:16px;bottom:96px;z-index:55;width:56px;height:56px;border-radius:19px;border:none;background:var(--blue);color:#fff;font-size:28px;box-shadow:0 10px 26px rgba(47,111,179,.4)}
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(10,30,50,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{margin-top:0}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0}
+.menuTile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 14px;text-align:left;box-shadow:var(--shadow);color:var(--ink)}
+.menuTile .ic{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--blue2);display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.menuTile .ic svg{width:23px;height:23px}
+.menuTile b{display:block;font-size:15px}.menuTile span{font-size:12.5px;color:var(--muted)}
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;max-width:460px;margin:0 auto;text-align:center}
+.login h1{font-size:34px;letter-spacing:1px;margin:14px 0 2px}
+.login .tagline{color:var(--muted);margin-bottom:22px}
+.login .card{width:100%;text-align:left}
+.logoWrap{display:flex;justify-content:center}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.msg{max-width:86%;padding:12px 15px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:var(--shadow)}
+.chatBar{display:flex;gap:9px;position:sticky;bottom:92px;background:var(--bg);padding:8px 0}
+.chatBar .btn{width:auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}
+.cal .dow{text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);padding:4px 0}
+.cal .day{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13.5px;font-weight:600;position:relative}
+.cal .day.today{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cal .day .dot{width:6px;height:6px;border-radius:99px;background:var(--warn);margin-top:2px}
+.cal .day.today .dot{background:#fff}
+.cal .blank{border:none;background:none}
+.flash{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;cursor:pointer}
+.flash .big{font-size:21px;font-weight:700}
+.timer{font-size:56px;font-weight:800;text-align:center;color:var(--blue2);font-variant-numeric:tabular-nums;margin:8px 0}
+.week{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:12px}
+.week .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.week .col i{display:block;width:100%;max-width:34px;background:var(--blue);border-radius:8px 8px 3px 3px;min-height:4px}
+.week .col span{font-size:11px;color:var(--muted);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:26px 14px}
+.empty .big{font-size:34px;margin-bottom:6px}
+.alert{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;margin:9px 0;font-size:14px;background:#fbeed3;color:#7a5510}
+body.dark .alert{background:#3d3016;color:#f0c877}
+.alert.info{background:var(--soft);color:var(--blue2)}
+.linkRow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:9px 0;color:var(--ink);box-shadow:var(--shadow)}
+.linkRow b{flex:1}.linkRow span{color:var(--muted);font-size:12.5px;word-break:break-all}
+.avatar{width:84px;height:84px;border-radius:28px;object-fit:cover;background:var(--soft)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:172px;z-index:99;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:13px;font-weight:600;font-size:14px;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.searchBox{margin:10px 0}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+"use strict";
+/* ============ AS STUDIQ - offline student life app ============ */
+var CONTACT={youtube:"http://www.youtube.com/@anant_sharma_02",facebook:"https://www.facebook.com/share/18iYzmSJ9c/?mibextid=wwXIfr",instagram:"https://www.instagram.com/official_anant_sharma_7",email:"sanantsharmaharitas@gmail.com",phone:"+91 92752 22502"};
+function defaultState(){return{
+ user:{entered:false,guest:false,name:"",contact:"",cls:""},
+ theme:"light",lang:"en",route:"home",sub:"",
+ profile:{name:"",dob:"",cls:"",section:"",roll:"",school:"",contact:"",goals:"",achievements:"",photo:"",
+   youtube:CONTACT.youtube,facebook:CONTACT.facebook,instagram:CONTACT.instagram,email:CONTACT.email,phone:CONTACT.phone},
+ todos:[],slots:[],homework:[],notes:[],exams:[],attendance:[],institutions:[],study:[],marks:[],fees:[],events:[],library:[],flashcards:[],
+ aiChat:[],studyGoal:120
+};}
+var S;
+try{S=JSON.parse(localStorage.getItem("asstudiq_v1"))||defaultState();}catch(e){S=defaultState();}
+(function(){var d=defaultState();for(var k in d){if(S[k]===undefined)S[k]=d[k];}for(var k2 in d.profile){if(S.profile[k2]===undefined)S.profile[k2]=d.profile[k2];}})();
+function save(){try{localStorage.setItem("asstudiq_v1",JSON.stringify(S));}catch(e){toast("Storage full hai - photo chhoti karo");}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fmtDate(iso){if(!iso)return"";var d=new Date(iso+"T00:00:00");if(isNaN(d))return iso;return d.toLocaleDateString(S.lang==="hi"?"hi-IN":"en-IN",{day:"numeric",month:"short",year:"numeric"});}
+function daysUntil(iso){if(!iso)return null;var a=new Date(todayISO()+"T00:00:00"),b=new Date(iso+"T00:00:00");return Math.round((b-a)/86400000);}
+var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+function todayName(){return DAYS[(new Date().getDay()+6)%7];}
+function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},2400);}
+
+/* ---------- i18n ---------- */
+var STR={
+ home:["Home","होम"],timetable:["Timetable","समय-सारणी"],homework:["Homework","गृहकार्य"],notes:["Notes","नोट्स"],
+ exams:["Exams","परीक्षा"],attendance:["Attendance","उपस्थिति"],ai:["STUDENT AI","STUDENT AI"],profile:["Profile","प्रोफ़ाइल"],more:["More","और"],
+ add:["Add","जोड़ें"],edit:["Edit","बदलें"],del:["Delete","हटाएँ"],save:["Save","सेव करें"],cancel:["Cancel","रद्द करें"],
+ search:["Search...","खोजें..."],today:["Today","आज"],pending:["Pending","बाकी"],completed:["Completed","पूरा"],
+ upcomingExams:["Upcoming Exams","आने वाली परीक्षा"],todaysSchedule:["Today's Schedule","आज का कार्यक्रम"],
+ studyToday:["Study Today","आज की पढ़ाई"],attendanceLbl:["Attendance","उपस्थिति"],todos:["Today's To-Dos","आज के काम"],
+ alerts:["Smart Alerts","स्मार्ट अलर्ट"],quickAdd:["Quick Add","जल्दी जोड़ें"],nothing:["Nothing here yet. Tap + Add to start.","अभी कुछ नहीं है। + जोड़ें दबाकर शुरू करें।"]
+};
+function t(k){var v=STR[k];return v?v[S.lang==="hi"?1:0]:k;}
+
+/* ---------- icons ---------- */
+function ic(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';}
+var ICONS={
+ home:ic('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>'),
+ timetable:ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+ homework:ic('<path d="M5 3h14v18H5z"/><path d="m9 13 2 2 4-4"/>'),
+ notes:ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+ exams:ic('<path d="M2 9l10-5 10 5-10 5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/>'),
+ attendance:ic('<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>'),
+ ai:ic('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9Z"/>'),
+ profile:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/>'),
+ more:ic('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'),
+ search:ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+ school:ic('<path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M12 21v-6M9 10h.01M15 10h.01"/>'),
+ tuition:ic('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'),
+ study:ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),
+ marks:ic('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'),
+ fees:ic('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'),
+ calendar:ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 15h3"/>'),
+ library:ic('<path d="M4 3v18M4 3h5v18H4zM13 4l4-1 4 17-4 1z"/>'),
+ cards:ic('<rect x="3" y="6" width="15" height="14" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>'),
+ badge:ic('<circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/>'),
+ contact:ic('<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>')
+};
+function logoSVG(size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 200 200" role="img" aria-label="AS STUDIQ logo">'
+ +'<circle cx="100" cy="100" r="98" fill="#5b9bd5"/>'
+ +'<path d="M30 158 L82 58 L96 158 L84 158 L82 128 L52 128 L42 158 Z" fill="#ffffff"/>'
+ +'<path d="M67 92 L76 116 L58 116 Z" fill="#5b9bd5"/>'
+ +'<rect x="80" y="34" width="3.5" height="26" rx="1.7" fill="#ffffff"/>'
+ +'<path d="M84 35 q13 -5 24 0 v13 q-11 -5 -24 0 Z" fill="#1f5c99"/>'
+ +'<path d="M168 74 q-30 -20 -52 -6 q-20 13 -8 30 q11 15 34 20 q26 6 24 24 q-2 20 -34 18 q-24 -1 -34 -14" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round"/>'
+ +'<path d="M128 30 l3.6 8.4 9.1 1 -6.7 6.2 1.8 9 -7.8 -4.5 -7.8 4.5 1.8 -9 -6.7 -6.2 9.1 -1 Z" fill="#ffffff"/>'
+ +'</svg>';}
+/* ---------- collections ---------- */
+var F=function(k,l,type,opts){return{k:k,l:l,type:type||"text",opts:opts||[]};};
+var COLS={
+ slots:{title:"Timetable Slot",fields:[F("day","Day","select",DAYS),F("kind","Type","select",["School","Tuition","Home Study","Free Time"]),F("subject","Subject"),F("start","Start","time"),F("end","End","time"),F("place","Place / Teacher")]},
+ homework:{title:"Homework",fields:[F("title","Homework"),F("subject","Subject"),F("source","From","select",["School","Tuition","Home"]),F("due","Due Date","date"),F("desc","Description","textarea")]},
+ notes:{title:"Note",fields:[F("title","Title"),F("subject","Subject"),F("chapter","Chapter"),F("folder","Folder"),F("body","Note","textarea"),F("important","Important","check")]},
+ exams:{title:"Exam",fields:[F("name","Exam Name"),F("subject","Subject"),F("date","Exam Date","date"),F("syllabus","Syllabus / Chapters","textarea"),F("prep","Preparation %","number"),F("target","Study Target")]},
+ attendance:{title:"Attendance",fields:[F("place","School / Tuition Name"),F("date","Date","date"),F("status","Status","select",["Present","Absent","Leave"])]},
+ institutions:{title:"School / Tuition",fields:[F("kind","Type","select",["School","Tuition"]),F("name","Name"),F("teacher","Teacher(s)"),F("subjects","Subjects"),F("address","Address"),F("timings","Timings"),F("days","Working Days"),F("holidays","Holidays")]},
+ study:{title:"Study Session",fields:[F("subject","Subject"),F("date","Date","date"),F("minutes","Minutes","number"),F("chapters","Chapters Completed")]},
+ marks:{title:"Marks",fields:[F("exam","Exam"),F("subject","Subject"),F("obtained","Marks Obtained","number"),F("total","Total Marks","number")]},
+ fees:{title:"Fee / Expense",fields:[F("title","Title"),F("kind","Type","select",["School Fees","Tuition Fees","Books","Stationery","Other"]),F("amount","Amount (Rs)","number"),F("due","Due Date","date"),F("paid","Paid","check"),F("paidDate","Paid Date","date")]},
+ events:{title:"Event / Reminder",fields:[F("title","Title"),F("date","Date","date"),F("type","Type","select",["School Event","Tuition Event","Holiday","Birthday","Reminder","Other"]),F("note","Note","textarea")]},
+ library:{title:"Book / Material",fields:[F("title","Title"),F("author","Author"),F("kind","Type","select",["Book","Study Material","PDF"]),F("status","Status","select",["Owned","Borrowed","Returned"]),F("progress","Reading Progress %","number"),F("due","Return Date","date")]},
+ flashcards:{title:"Flashcard",fields:[F("subject","Subject"),F("front","Question / Front","textarea"),F("back","Answer / Back","textarea")]},
+ todos:{title:"To-Do",fields:[F("title","Task"),F("date","Date","date")]}
+};
+var ui={day:todayName(),hwFilter:"All",query:"",calOffset:0,cardIdx:0,cardFlip:false,timer:{left:25*60,running:false,int:null,subject:""}};
+
+function openForm(col,id){
+ var cfg=COLS[col],item=id?S[col].find(function(x){return x.id===id;}):{};
+ var h='<div class="overlay" id="ov"><div class="sheet"><h2>'+(id?t("edit"):t("add"))+" "+esc(cfg.title)+'</h2><form id="cform">';
+ cfg.fields.forEach(function(f){
+   var v=item[f.k]!=null?item[f.k]:"";
+   if(f.type==="select"){h+="<label>"+f.l+'</label><select name="'+f.k+'">'+f.opts.map(function(o){return '<option'+(o===v?" selected":"")+">"+esc(o)+"</option>";}).join("")+"</select>";}
+   else if(f.type==="textarea"){h+="<label>"+f.l+'</label><textarea name="'+f.k+'" rows="3">'+esc(v)+"</textarea>";}
+   else if(f.type==="check"){h+='<label style="display:flex;gap:9px;align-items:center;font-size:14.5px;color:var(--ink)"><input type="checkbox" name="'+f.k+'" style="width:20px;height:20px"'+(v?" checked":"")+"> "+f.l+"</label>";}
+   else{h+="<label>"+f.l+'</label><input type="'+f.type+'" name="'+f.k+'" value="'+esc(v)+'">';}
+ });
+ h+='<div style="height:16px"></div><button class="btn" type="submit">'+t("save")+'</button><div style="height:9px"></div><button class="btn ghost" type="button" id="fcancel">'+t("cancel")+"</button></form></div></div>";
+ document.body.insertAdjacentHTML("beforeend",h);
+ document.getElementById("fcancel").onclick=closeOverlay;
+ document.getElementById("ov").addEventListener("click",function(e){if(e.target.id==="ov")closeOverlay();});
+ document.getElementById("cform").onsubmit=function(e){
+   e.preventDefault();var fd=new FormData(e.target),obj=id?item:{id:uid()};
+   cfg.fields.forEach(function(f){obj[f.k]=f.type==="check"?!!fd.get(f.k):String(fd.get(f.k)||"").trim();});
+   if(col==="homework"&&!id)obj.done=false;
+   if(col==="todos"&&!id)obj.done=false;
+   if(!id)S[col].push(obj);
+   save();closeOverlay();render();toast(t("save")+" ✓");
+ };
+}
+function closeOverlay(){var o=document.getElementById("ov");if(o)o.remove();}
+function delItem(col,id){if(confirm(t("del")+"?")){S[col]=S[col].filter(function(x){return x.id!==id;});save();render();}}
+function itemCard(col,it,main,meta,extra){
+ return '<div class="item">'+(extra||"")+'<div class="grow"><h3>'+main+'</h3><div class="sub">'+meta+'</div></div>'
+ +'<div class="acts"><button class="mini" onclick="openForm(\''+col+"','"+it.id+'\')">'+t("edit")+'</button>'
+ +'<button class="mini red" onclick="delItem(\''+col+"','"+it.id+'\')">'+t("del")+"</button></div></div>";
+}
+function addBtn(col,label){return '<button class="btn" onclick="openForm(\''+col+'\')">+ '+(label||t("add"))+"</button>";}
+function emptyBox(){return '<div class="card empty"><div class="big">✦</div>'+t("nothing")+"</div>";}
+function searchBox(ph){return '<div class="searchBox"><input placeholder="'+esc(ph||t("search"))+'" value="'+esc(ui.query)+'" oninput="ui.query=this.value;render(true)"></div>';}
+function matchQ(it){if(!ui.query)return true;return JSON.stringify(it).toLowerCase().indexOf(ui.query.toLowerCase())>=0;}
+
+/* ---------- derived data ---------- */
+function pendingHW(){return S.homework.filter(function(h){return !h.done;});}
+function nextExam(){var up=S.exams.filter(function(e){return daysUntil(e.date)>=0;}).sort(function(a,b){return a.date<b.date?-1:1;});return up[0]||null;}
+function attStats(place){var list=S.attendance.filter(function(a){return !place||a.place===place;});
+ var p=list.filter(function(a){return a.status==="Present";}).length;
+ return{total:list.length,present:p,pct:list.length?Math.round(p/list.length*100):null};}
+function studyOn(iso){return S.study.filter(function(s){return s.date===iso;}).reduce(function(a,s){return a+(+s.minutes||0);},0);}
+function streak(){var n=0,d=new Date();while(true){var iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ if(studyOn(iso)>0){n++;d.setDate(d.getDate()-1);}else{if(n===0&&iso===todayISO()){d.setDate(d.getDate()-1);continue;}break;}}return n;}
+function alerts(){
+ var out=[],today=todayISO();
+ pendingHW().forEach(function(h){var d=daysUntil(h.due);
+   if(d!==null&&d<0)out.push(["bad","Homework overdue: "+h.title+" ("+h.subject+")"]);
+   else if(d===0)out.push(["warn","Homework due today: "+h.title+" ("+h.subject+")"]);});
+ var ne=nextExam();if(ne){var d2=daysUntil(ne.date);
+   if(d2<=7)out.push(["warn","Exam in "+d2+" day(s): "+ne.name+" - "+ne.subject+" ("+fmtDate(ne.date)+")"]);}
+ var places={};S.attendance.forEach(function(a){places[a.place]=1;});
+ Object.keys(places).forEach(function(p){var st=attStats(p);if(st.total>=5&&st.pct<75)out.push(["bad",p+" attendance is "+st.pct+"% - below 75%"]);});
+ S.fees.filter(function(f){return !f.paid;}).forEach(function(f){var d3=daysUntil(f.due);
+   if(d3!==null&&d3<=3)out.push(["warn","Fee due "+(d3<0?"overdue":d3===0?"today":"in "+d3+" day(s)")+": "+f.title+" Rs "+f.amount]);});
+ S.library.filter(function(b){return b.status==="Borrowed";}).forEach(function(b){var d4=daysUntil(b.due);
+   if(d4!==null&&d4<=2)out.push(["info","Library return "+(d4<0?"overdue":"soon")+": "+b.title]);});
+ return out;
+}
+function badges(){
+ var done=S.homework.filter(function(h){return h.done;}).length;
+ var totalStudy=S.study.reduce(function(a,s){return a+(+s.minutes||0);},0);
+ return[
+  ["First Step","Add your first timetable slot",S.slots.length>0],
+  ["Homework Hero","Complete 5 homework",done>=5],
+  ["Note Maker","Create 5 notes",S.notes.length>=5],
+  ["Focus Star","Study 300 minutes total",totalStudy>=300],
+  ["Streak Champ","3-day study streak",streak()>=3],
+  ["Exam Ready","Add an exam plan",S.exams.length>0],
+  ["Regular Student","Mark attendance 10 times",S.attendance.length>=10],
+  ["Bookworm","Add 3 library books",S.library.length>=3]
+ ];
+}
+
+/* ---------- shell ---------- */
+var NAV=[["home","home"],["timetable","timetable"],["homework","homework"],["notes","notes"],["exams","exams"],["attendance","attendance"],["ai","ai"],["profile","profile"],["more","more"]];
+function go(route,sub){S.route=route;S.sub=sub||"";ui.query="";save();render();window.scrollTo(0,0);}
+function render(keepFocus){
+ document.body.className=S.theme==="dark"?"dark":"";
+ var root=document.getElementById("root");
+ if(!S.user.entered){root.innerHTML=loginHTML();bindLogin();return;}
+ var body="";
+ var r=S.route;
+ if(r==="home")body=homeHTML();
+ else if(r==="timetable")body=timetableHTML();
+ else if(r==="homework")body=homeworkHTML();
+ else if(r==="notes")body=notesHTML();
+ else if(r==="exams")body=examsHTML();
+ else if(r==="attendance")body=attendanceHTML();
+ else if(r==="ai")body=aiHTML();
+ else if(r==="profile")body=profileHTML();
+ else if(r==="more")body=moreHTML();
+ else body=homeHTML();
+ root.innerHTML='<div id="app"><header class="top"><div class="logoWrap">'+logoSVG(38)+'</div><div class="ttl">AS STUDIQ</div><div class="sp"></div>'
+  +'<button class="pillbtn" onclick="toggleLang()">'+(S.lang==="hi"?"EN":"हिंदी")+'</button>'
+  +'<button class="iconbtn" onclick="toggleTheme()" aria-label="Theme">'+(S.theme==="dark"?"☀":"☾")+'</button>'
+  +'<button class="iconbtn" onclick="openSearch()" aria-label="Search">'+ICONS.search+"</button></header>"
+  +body+"</div>"
+  +'<button id="fab" onclick="openQuickAdd()" aria-label="Quick add">+</button>'
+  +'<nav class="bottom">'+NAV.map(function(n){return '<button class="'+(S.route===n[0]?"on":"")+'" onclick="go(\''+n[0]+'\')">'+ICONS[n[0]]+"<span>"+t(n[1])+"</span></button>";}).join("")+"</nav>";
+ if(keepFocus){var inp=document.querySelector(".searchBox input");if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}
+ var cb=document.getElementById("chatEnd");if(cb)cb.scrollIntoView();
+}
+function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";save();render();}
+function toggleLang(){S.lang=S.lang==="hi"?"en":"hi";save();render();}
+
+/* ---------- login ---------- */
+function loginHTML(){
+ return '<div class="login"><div class="logoWrap">'+logoSVG(118)+'</div><h1>AS STUDIQ</h1><div class="tagline">Your Student Life, Simplified.</div>'
+ +'<div class="card"><h3 style="margin-bottom:2px">Welcome, Student!</h3><div class="sub">Apni details bharo aur shuru karo. Data sirf tumhare phone par save hota hai.</div>'
+ +'<label>Student Name</label><input id="liName" placeholder="Your name" value="'+esc(S.user.name)+'">'
+ +'<label>Email or Phone</label><input id="liContact" placeholder="Email / phone number" value="'+esc(S.user.contact)+'">'
+ +'<label>Class</label><input id="liClass" placeholder="e.g. 10th" value="'+esc(S.user.cls)+'">'
+ +'<div style="height:16px"></div><button class="btn" id="liGo">Get Started →</button>'
+ +'<div style="height:9px"></div><button class="btn ghost" id="liGuest">Continue as Guest</button></div>'
+ +'<div class="sub" style="margin-top:14px">Timetable • Homework • Notes • Exams • Attendance</div></div>';
+}
+function bindLogin(){
+ document.getElementById("liGo").onclick=function(){
+   S.user.name=document.getElementById("liName").value.trim();
+   S.user.contact=document.getElementById("liContact").value.trim();
+   S.user.cls=document.getElementById("liClass").value.trim();
+   S.user.entered=true;S.user.guest=false;
+   if(S.user.name&&!S.profile.name)S.profile.name=S.user.name;
+   if(S.user.cls&&!S.profile.cls)S.profile.cls=S.user.cls;
+   if(S.user.contact&&!S.profile.contact)S.profile.contact=S.user.contact;
+   save();render();
+ };
+ document.getElementById("liGuest").onclick=function(){S.user.entered=true;S.user.guest=true;save();render();};
+}
+function displayName(){return S.profile.name||S.user.name||(S.lang==="hi"?"विद्यार्थी":"Student");}
+function greeting(){var h=new Date().getHours();if(S.lang==="hi")return h<12?"सुप्रभात":h<17?"नमस्ते":"शुभ संध्या";return h<12?"Good Morning":h<17?"Good Afternoon":"Good Evening";}
+
+/* ---------- home ---------- */
+function homeHTML(){
+ var ne=nextExam(),att=attStats(),todaySlots=S.slots.filter(function(s){return s.day===todayName();}).sort(function(a,b){return a.start<b.start?-1:1;});
+ var al=alerts();
+ var h="<h1>"+greeting()+", "+esc(displayName())+" 👋</h1><div class='sub'>"+esc(todayName())+", "+fmtDate(todayISO())+(S.profile.cls||S.user.cls?" • Class "+esc(S.profile.cls||S.user.cls):"")+"</div>";
+ if(al.length)h+="<h2>"+t("alerts")+"</h2>"+al.slice(0,4).map(function(a){return '<div class="alert'+(a[0]==="info"?" info":"")+'"><span>'+(a[0]==="info"?"ℹ️":"⚠️")+"</span><span>"+esc(a[1])+"</span></div>";}).join("");
+ h+='<div class="grid2" style="margin-top:14px">'
+  +'<div class="stat"><div class="n">'+pendingHW().length+'</div><div class="l">'+t("homework")+" "+t("pending")+"</div></div>"
+  +'<div class="stat"><div class="n">'+(ne?daysUntil(ne.date)+"d":"—")+'</div><div class="l">'+(ne?esc(ne.subject)+" exam":"No exam planned")+"</div></div>"
+  +'<div class="stat"><div class="n">'+(att.pct===null?"—":att.pct+"%")+'</div><div class="l">'+t("attendanceLbl")+"</div></div>"
+  +'<div class="stat"><div class="n">'+studyOn(todayISO())+'m</div><div class="l">'+t("studyToday")+" • 🔥 "+streak()+" day streak</div></div></div>";
+ var goalPct=Math.min(100,Math.round(studyOn(todayISO())/(S.studyGoal||120)*100));
+ h+='<div class="card"><div class="row"><h3 class="grow">Daily Study Goal</h3><span class="tag">'+studyOn(todayISO())+" / "+(S.studyGoal||120)+' min</span></div><div class="bar"><i style="width:'+goalPct+'%"></i></div></div>';
+ h+="<h2>"+t("todaysSchedule")+"</h2>";
+ h+=todaySlots.length?todaySlots.map(function(s){return '<div class="item"><span class="tag">'+esc(s.start||"")+(s.end?" - "+esc(s.end):"")+'</span><div class="grow"><h3>'+esc(s.subject)+'</h3><div class="sub">'+esc(s.kind)+(s.place?" • "+esc(s.place):"")+"</div></div></div>";}).join("")
+   :'<div class="card empty">Aaj ke liye timetable khaali hai.<div style="height:10px"></div><button class="btn small" onclick="go(\'timetable\')">Timetable banao</button></div>';
+ h+="<h2>"+t("todos")+"</h2>";
+ var todays=S.todos.filter(function(x){return !x.date||x.date===todayISO();});
+ h+=todays.length?todays.map(function(x){return todoCard(x);}).join(""):'<div class="card empty">Aaj ka koi to-do nahi hai.</div>';
+ h+=addBtn("todos","Add To-Do");
+ if(pendingHW().length){h+="<h2>"+t("pending")+" "+t("homework")+"</h2>"+pendingHW().slice(0,3).map(function(x){return hwCard(x);}).join("");}
+ if(ne){h+="<h2>"+t("upcomingExams")+'</h2><div class="card"><div class="row"><div class="grow"><h3>'+esc(ne.name)+" - "+esc(ne.subject)+'</h3><div class="sub">'+fmtDate(ne.date)+" • "+daysUntil(ne.date)+' day(s) left</div></div><span class="tag warn">'+daysUntil(ne.date)+'d</span></div><div class="bar"><i style="width:'+Math.min(100,+ne.prep||0)+'%"></i></div><div class="sub" style="margin-top:5px">Preparation '+(+ne.prep||0)+"%</div></div>";}
+ return h;
+}
+function todoCard(x){
+ return '<div class="item"><button class="check'+(x.done?" done":"")+'" onclick="toggleDone(\'todos\',\''+x.id+'\')">'+(x.done?"✓":"")+'</button><div class="grow"><h3 class="'+(x.done?"doneTxt":"")+'">'+esc(x.title)+'</h3>'+(x.date?'<div class="sub">'+fmtDate(x.date)+"</div>":"")+'</div><div class="acts"><button class="mini red" onclick="delItem(\'todos\',\''+x.id+'\')">'+t("del")+"</button></div></div>";
+}
+function toggleDone(col,id){var it=S[col].find(function(x){return x.id===id;});if(it){it.done=!it.done;save();render();}}
+
+/* ---------- timetable ---------- */
+function timetableHTML(){
+ var h="<h1>"+t("timetable")+'</h1><div class="sub">School, tuition aur home study - sab ek jagah.</div>';
+ h+='<div class="chips">'+DAYS.map(function(d){return '<button class="chip'+(ui.day===d?" on":"")+'" onclick="ui.day=\''+d+'\';render()">'+d.slice(0,3)+"</button>";}).join("")+"</div>";
+ var list=S.slots.filter(function(s){return s.day===ui.day;}).sort(function(a,b){return a.start<b.start?-1:1;});
+ h+=list.length?list.map(function(s){return itemCard("slots",s,esc(s.subject),'<span class="tag">'+esc(s.kind)+"</span> "+esc(s.start||"")+(s.end?" - "+esc(s.end):"")+(s.place?" • "+esc(s.place):""));}).join(""):emptyBox();
+ h+=addBtn("slots","Add Slot");
+ h+="<h2>Weekly Overview</h2>"+DAYS.map(function(d){var n=S.slots.filter(function(s){return s.day===d;}).length;
+   return '<div class="kv"><span>'+d+'</span><b>'+n+" slot(s)</b></div>";}).join("");
+ return h;
+}
+
+/* ---------- homework ---------- */
+function hwCard(x){
+ var d=daysUntil(x.due),tag="";
+ if(x.done)tag='<span class="tag good">Done</span>';
+ else if(d!==null&&d<0)tag='<span class="tag bad">Overdue</span>';
+ else if(d===0)tag='<span class="tag warn">Due Today</span>';
+ else if(d!==null)tag='<span class="tag">'+d+" day(s) left</span>";
+ return '<div class="item"><button class="check'+(x.done?" done":"")+'" onclick="toggleDone(\'homework\',\''+x.id+'\')">'+(x.done?"✓":"")+'</button><div class="grow"><h3 class="'+(x.done?"doneTxt":"")+'">'+esc(x.title)+'</h3><div class="sub">'+esc(x.subject)+" • "+esc(x.source)+(x.due?" • "+fmtDate(x.due):"")+" "+tag+(x.desc?"<br>"+esc(x.desc):"")+'</div></div><div class="acts"><button class="mini" onclick="openForm(\'homework\',\''+x.id+'\')">'+t("edit")+'</button><button class="mini red" onclick="delItem(\'homework\',\''+x.id+'\')">'+t("del")+"</button></div></div>";
+}
+function homeworkHTML(){
+ var h="<h1>"+t("homework")+'</h1><div class="sub">'+pendingHW().length+" pending • "+S.homework.filter(function(x){return x.done;}).length+" completed</div>";
+ h+=searchBox("Search homework / subject...");
+ h+='<div class="chips">'+["All","Pending","Completed","Overdue"].map(function(f){return '<button class="chip'+(ui.hwFilter===f?" on":"")+'" onclick="ui.hwFilter=\''+f+'\';render()">'+f+"</button>";}).join("")+"</div>";
+ var list=S.homework.filter(matchQ).filter(function(x){
+   if(ui.hwFilter==="Pending")return !x.done;
+   if(ui.hwFilter==="Completed")return x.done;
+   if(ui.hwFilter==="Overdue")return !x.done&&daysUntil(x.due)<0;
+   return true;}).sort(function(a,b){return (a.due||"9999")<(b.due||"9999")?-1:1;});
+ h+=list.length?list.map(hwCard).join(""):emptyBox();
+ h+=addBtn("homework","Add Homework");
+ return h;
+}
+
+/* ---------- notes ---------- */
+function notesHTML(){
+ var h="<h1>"+t("notes")+'</h1><div class="sub">Subject aur chapter-wise smart notes.</div>';
+ h+=searchBox("Search notes / subject / chapter...");
+ var list=S.notes.filter(matchQ).sort(function(a,b){return (b.important?1:0)-(a.important?1:0);});
+ h+=list.length?list.map(function(n){
+   return itemCard("notes",n,(n.important?"⭐ ":"")+esc(n.title),
+     '<span class="tag">'+esc(n.subject)+"</span> "+(n.chapter?"Ch: "+esc(n.chapter)+" ":"")+(n.folder?"• 📁 "+esc(n.folder):"")+(n.body?"<br>"+esc(n.body):""));
+ }).join(""):emptyBox();
+ h+=addBtn("notes","Add Note");
+ return h;
+}
+
+/* ---------- exams ---------- */
+function revisionPlan(e){
+ var d=daysUntil(e.date);if(d===null||d<0)return"";
+ var chapters=String(e.syllabus||"").split(/[,\n]/).map(function(c){return c.trim();}).filter(Boolean);
+ if(!chapters.length)return "Syllabus add karo, revision plan auto ban jayega.";
+ var perDay=Math.max(1,Math.ceil(chapters.length/Math.max(1,d)));
+ var lines=[],day=1;
+ for(var i=0;i<chapters.length&&day<=Math.max(1,d);i+=perDay,day++){
+   lines.push("Day "+day+": "+chapters.slice(i,i+perDay).join(", "));
+ }
+ if(d>0)lines.push("Last day: Full revision + previous questions");
+ return lines.join("<br>");
+}
+function examsHTML(){
+ var h="<h1>"+t("exams")+'</h1><div class="sub">Countdown, syllabus aur auto revision plan.</div>';
+ var list=S.exams.slice().sort(function(a,b){return (a.date||"9999")<(b.date||"9999")?-1:1;});
+ h+=list.length?list.map(function(e){
+   var d=daysUntil(e.date),prep=Math.min(100,+e.prep||0);
+   return '<div class="card"><div class="row"><div class="grow"><h3>'+esc(e.name)+" - "+esc(e.subject)+'</h3><div class="sub">'+fmtDate(e.date)+(e.target?" • Target: "+esc(e.target):"")+'</div></div>'
+   +'<span class="tag '+(d<0?"bad":d<=7?"warn":"")+'">'+(d===null?"":d<0?"Done":d===0?"Today!":d+" days left")+"</span></div>"
+   +'<div class="bar"><i style="width:'+prep+'%"></i></div><div class="sub" style="margin-top:5px">Preparation '+prep+"%</div>"
+   +(e.syllabus?'<div style="margin-top:9px"><b>Syllabus:</b> <span class="sub">'+esc(e.syllabus)+"</span></div>":"")
+   +'<div style="margin-top:9px"><b>Auto Revision Plan</b><div class="sub">'+revisionPlan(e)+"</div></div>"
+   +'<div class="row" style="margin-top:12px"><button class="btn small ghost" onclick="openForm(\'exams\',\''+e.id+'\')">'+t("edit")+'</button><button class="btn small danger" onclick="delItem(\'exams\',\''+e.id+'\')">'+t("del")+"</button></div></div>";
+ }).join(""):emptyBox();
+ h+=addBtn("exams","Add Exam");
+ return h;
+}
+
+/* ---------- attendance ---------- */
+function attendanceHTML(){
+ var h="<h1>"+t("attendance")+'</h1><div class="sub">School aur har tuition ki alag attendance. Khud mark karo - auto-detect nahi hota.</div>';
+ var places=["School"];S.institutions.forEach(function(i){if(places.indexOf(i.name)<0)places.push(i.name);});
+ S.attendance.forEach(function(a){if(a.place&&places.indexOf(a.place)<0)places.push(a.place);});
+ h+="<h2>Aaj ki Attendance - "+fmtDate(todayISO())+"</h2>";
+ h+=places.map(function(p){
+   var marked=S.attendance.find(function(a){return a.place===p&&a.date===todayISO();});
+   return '<div class="card"><div class="row"><h3 class="grow">'+esc(p)+"</h3>"+(marked?'<span class="tag '+(marked.status==="Present"?"good":marked.status==="Absent"?"bad":"warn")+'">'+esc(marked.status)+"</span>":"")+'</div>'
+   +'<div class="grid3" style="margin-top:10px">'
+   +'<button class="btn small" onclick="markAtt(\''+esc(p).replace(/'/g,"\\'")+'\',\'Present\')">Present</button>'
+   +'<button class="btn small danger" onclick="markAtt(\''+esc(p).replace(/'/g,"\\'")+'\',\'Absent\')">Absent</button>'
+   +'<button class="btn small ghost" onclick="markAtt(\''+esc(p).replace(/'/g,"\\'")+'\',\'Leave\')">Leave</button></div></div>';
+ }).join("");
+ h+="<h2>Overview</h2>"+places.map(function(p){var st=attStats(p);
+   return '<div class="card"><div class="row"><h3 class="grow">'+esc(p)+'</h3><b style="color:var(--blue2)">'+(st.pct===null?"—":st.pct+"%")+'</b></div><div class="sub">'+st.present+" / "+st.total+' days present</div><div class="bar"><i style="width:'+(st.pct||0)+'%"></i></div></div>';
+ }).join("");
+ h+="<h2>History</h2>";
+ var list=S.attendance.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,30);
+ h+=list.length?list.map(function(a){return itemCard("attendance",a,esc(a.place),fmtDate(a.date)+' <span class="tag '+(a.status==="Present"?"good":a.status==="Absent"?"bad":"warn")+'">'+esc(a.status)+"</span>");}).join(""):emptyBox();
+ h+=addBtn("attendance","Add Attendance Record");
+ return h;
+}
+function markAtt(place,status){
+ var ex=S.attendance.find(function(a){return a.place===place&&a.date===todayISO();});
+ if(ex)ex.status=status;else S.attendance.push({id:uid(),place:place,date:todayISO(),status:status});
+ save();render();toast(place+": "+status+" ✓");
+}
+
+/* ---------- STUDENT AI (on-device) ---------- */
+function aiReply(q){
+ q=q.toLowerCase();
+ var ne=nextExam(),pend=pendingHW(),att=attStats();
+ if(/homework|grih|kaam/.test(q)){
+   if(!pend.length)return "Badhaai ho! 🎉 Koi homework pending nahi hai. Aaj revision ya flashcards kar lo.";
+   return "Tumhare "+pend.length+" homework pending hain:\n"+pend.slice(0,6).map(function(h,i){return (i+1)+". "+h.title+" ("+h.subject+")"+(h.due?" - due "+fmtDate(h.due):"");}).join("\n")+"\n\nTip: Sabse pehle due-date wala khatm karo, phir mushkil wala.";
+ }
+ if(/exam|pariksha|test/.test(q)){
+   if(!ne)return "Abhi koi exam add nahi hai. Exams tab mein exam add karo, main countdown aur revision plan bana dunga.";
+   return "Agla exam: "+ne.name+" - "+ne.subject+"\nDate: "+fmtDate(ne.date)+" ("+daysUntil(ne.date)+" din bache)\nPreparation: "+(+ne.prep||0)+"%\n\nRevision plan:\n"+revisionPlan(ne).replace(/<br>/g,"\n");
+ }
+ if(/attendance|haziri/.test(q)){
+   return att.pct===null?"Abhi attendance mark nahi hui hai. Attendance tab mein aaj ki attendance mark karo.":
+     "Tumhari overall attendance "+att.pct+"% hai ("+att.present+"/"+att.total+" din present)."+(att.pct<75?"\n⚠️ 75% se kam hai - agle din miss mat karo!":"\nBahut badhiya, aise hi regular raho! 👍");
+ }
+ if(/timetable|schedule|aaj.*class|class.*aaj/.test(q)){
+   var ts=S.slots.filter(function(s){return s.day===todayName();}).sort(function(a,b){return a.start<b.start?-1:1;});
+   if(!ts.length)return "Aaj ("+todayName()+") ke liye timetable mein kuch nahi hai. Timetable tab mein slots add karo.";
+   return "Aaj ka schedule ("+todayName()+"):\n"+ts.map(function(s){return "• "+(s.start||"")+" "+s.subject+" ("+s.kind+")";}).join("\n");
+ }
+ if(/study plan|padhai.*plan|plan.*padhai|routine/.test(q)){
+   var subs={};S.slots.forEach(function(s){if(s.subject)subs[s.subject]=1;});S.homework.forEach(function(h){if(h.subject)subs[h.subject]=1;});
+   var list=Object.keys(subs);if(!list.length)list=["Maths","Science","English","Hindi","Social Science"];
+   return "Tumhara study plan 📚\n"+list.slice(0,5).map(function(s,i){return (i+1)+". "+s+" - 45 min padhai + 10 min break";}).join("\n")
+     +"\n\n• Roz total "+(S.studyGoal||120)+" minute ka goal rakho\n• Mushkil subject subah padho\n• Har session ke baad 5 minute revision\n• Phone dusre room mein rakho, focus timer use karo (More > Study Tracker)";
+ }
+ if(/revision|revise|yaad|memor/.test(q)){
+   return "Revision tips 🧠\n1. Padho, phir book band karke khud ko samjhao (teach-back method)\n2. Flashcards banao - More > Flashcards mein ready hai\n3. 1 din, 3 din, 7 din baad dobara revise karo (spaced repetition)\n4. Important points apne words mein likho\n5. Previous year questions practice karo";
+ }
+ if(/focus|dhyaan|concentrat|mobile|phone/.test(q)){
+   return "Focus tips 🎯\n• 25 minute padhai, 5 minute break (Pomodoro) - Study Tracker mein timer hai\n• Phone silent karke door rakho\n• Ek time par ek hi subject\n• Chhota goal rakho: 'bas ye chapter'\n• Paani paas rakho, desk saaf rakho";
+ }
+ if(/marks|result|percentage|percent/.test(q)){
+   if(!S.marks.length)return "Abhi marks add nahi hue. More > Marks & Results mein marks add karo, percentage auto calculate hoga.";
+   var ob=S.marks.reduce(function(a,m){return a+(+m.obtained||0);},0),tot=S.marks.reduce(function(a,m){return a+(+m.total||0);},0);
+   return "Tumhara overall score: "+ob+"/"+tot+" = "+(tot?Math.round(ob/tot*100):0)+"% 📊\nKam marks wale subject par zyada time do, aur galtiyon ki list banao.";
+ }
+ if(/streak|goal/.test(q))return "Tumhari study streak: 🔥 "+streak()+" din\nAaj padhai: "+studyOn(todayISO())+" minute (goal "+(S.studyGoal||120)+" min)\n"+(studyOn(todayISO())>=(S.studyGoal||120)?"Aaj ka goal pura! 🎉":"Thodi aur padhai karke goal pura karo!");
+ if(/motivat|haar|thak|bore|mann nahi/.test(q))return "Har topper kabhi beginner tha. 💪\nAaj bas 25 minute ka ek focus session karo - chhoti jeet hi badi jeet banati hai.\nTum kar sakte ho, "+displayName()+"!";
+ if(/^(hi|hello|hey|namaste|hii)/.test(q))return "Namaste "+displayName()+"! 👋 Main tumhara STUDENT AI hoon.\nPoochho: 'mera homework', 'agla exam', 'study plan banao', 'attendance kitni hai', 'revision tips'...";
+ if(/fee/.test(q)){
+   var due=S.fees.filter(function(f){return !f.paid;});
+   return due.length?"Pending fees:\n"+due.map(function(f){return "• "+f.title+" - Rs "+f.amount+(f.due?" (due "+fmtDate(f.due)+")":"");}).join("\n"):"Koi fee pending nahi hai. 👍";
+ }
+ return "Main tumhare app ke data se madad kar sakta hoon. Ye poochh ke dekho:\n• Mera homework kya hai?\n• Agla exam kab hai?\n• Study plan banao\n• Attendance kitni hai?\n• Revision tips do\n• Aaj ka timetable\n• Mere marks kitne percent hain?";
+}
+function aiHTML(){
+ var h="<h1>STUDENT AI</h1><div class='sub'>On-device assistant - tumhare phone par hi chalta hai, internet nahi chahiye. Tumhare saved data se jawab deta hai.</div>";
+ h+='<div class="chips">'+["Mera homework","Agla exam","Study plan banao","Attendance kitni hai","Revision tips","Aaj ka timetable"].map(function(q){
+   return '<button class="chip" onclick="askAI(\''+q+'\')">'+q+"</button>";}).join("")+"</div>";
+ h+='<div class="chat">';
+ if(!S.aiChat.length)h+='<div class="msg ai">Namaste '+esc(displayName())+'! 👋 Main STUDENT AI hoon. Homework, exam, study plan ya revision - kuch bhi poochho.</div>';
+ h+=S.aiChat.map(function(m){return '<div class="msg '+(m.who==="me"?"me":"ai")+'">'+esc(m.text)+"</div>";}).join("");
+ h+='<div id="chatEnd"></div></div>';
+ h+='<div class="chatBar"><input id="aiInput" placeholder="Kuch poochho..." onkeydown="if(event.key===\'Enter\')sendAI()"><button class="btn" onclick="sendAI()">Send</button></div>';
+ if(S.aiChat.length)h+='<button class="btn ghost small" onclick="S.aiChat=[];save();render()">Chat clear karo</button>';
+ return h;
+}
+function askAI(q){S.aiChat.push({who:"me",text:q});S.aiChat.push({who:"ai",text:aiReply(q)});save();render();}
+function sendAI(){var i=document.getElementById("aiInput");var v=i.value.trim();if(v)askAI(v);}
+
+/* ---------- profile ---------- */
+function profileHTML(){
+ var p=S.profile;
+ var h="<h1>"+t("profile")+'</h1><div class="sub">Sab details editable hain, phone par save hoti hain.</div>';
+ h+='<div class="card"><div class="row">'
+  +(p.photo?'<img class="avatar" src="'+p.photo+'" alt="Profile photo">':'<div class="avatar" style="display:flex;align-items:center;justify-content:center;font-size:34px">🎓</div>')
+  +'<div class="grow"><h3>'+esc(displayName())+'</h3><div class="sub">'+esc(p.cls?"Class "+p.cls:"")+(p.section?" - "+esc(p.section):"")+(p.school?"<br>"+esc(p.school):"")+'</div>'
+  +'<label style="margin-top:8px">Profile Photo<input type="file" accept="image/*" onchange="setPhoto(this)" style="margin-top:5px"></label></div></div></div>';
+ h+='<form id="profileForm"><div class="card"><h3>Student Details</h3>'
+  +pf("name","Full Name",p.name)+pf("dob","Date of Birth",p.dob,"date")+pf("cls","Class",p.cls)+pf("section","Section",p.section)
+  +pf("roll","Roll Number",p.roll)+pf("school","School",p.school)+pf("contact","Contact Number",p.contact)
+  +'<label>Personal Goals</label><textarea name="goals" rows="2">'+esc(p.goals)+"</textarea>"
+  +'<label>Achievements</label><textarea name="achievements" rows="2">'+esc(p.achievements)+"</textarea></div>"
+  +'<div class="card"><h3>Social & Contact Links</h3>'
+  +pf("youtube","YouTube",p.youtube)+pf("instagram","Instagram",p.instagram)+pf("facebook","Facebook",p.facebook)
+  +pf("email","Email",p.email)+pf("phone","Phone / WhatsApp",p.phone)+"</div>"
+  +'<button class="btn" type="submit">Profile Save Karo</button></form>';
+ h+=contactLinksHTML();
+ return h;
+}
+function pf(k,l,v,type){return "<label>"+l+'</label><input type="'+(type||"text")+'" name="'+k+'" value="'+esc(v||"")+'">';}
+function setPhoto(input){
+ var file=input.files&&input.files[0];if(!file)return;
+ var img=new Image(),url=URL.createObjectURL(file);
+ img.onload=function(){
+   var c=document.createElement("canvas"),s=Math.min(img.width,img.height);
+   c.width=c.height=256;var ctx=c.getContext("2d");
+   ctx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
+   S.profile.photo=c.toDataURL("image/jpeg",0.82);save();render();toast("Photo save ho gayi ✓");
+ };
+ img.src=url;
+}
+function contactLinksHTML(){
+ var p=S.profile,rows="";
+ function row(label,val,href){if(!val)return "";return '<a class="linkRow" href="'+esc(href)+'" target="_blank" rel="noopener"><b>'+label+'</b><span>'+esc(val)+"</span><span>↗</span></a>";}
+ rows+=row("▶️ YouTube",p.youtube,p.youtube);
+ rows+=row("📸 Instagram",p.instagram,p.instagram);
+ rows+=row("👍 Facebook",p.facebook,p.facebook);
+ rows+=row("✉️ Email",p.email,"mailto:"+p.email);
+ rows+=row("📞 Phone",p.phone,"tel:"+String(p.phone).replace(/[^+\d]/g,""));
+ rows+=row("💬 WhatsApp",p.phone,"https://wa.me/"+String(p.phone).replace(/\D/g,""));
+ return rows?"<h2>Connect</h2>"+rows:"";
+}
+document.addEventListener("submit",function(e){
+ if(e.target&&e.target.id==="profileForm"){
+   e.preventDefault();var fd=new FormData(e.target);
+   ["name","dob","cls","section","roll","school","contact","goals","achievements","youtube","instagram","facebook","email","phone"]
+     .forEach(function(k){S.profile[k]=String(fd.get(k)||"").trim();});
+   if(S.profile.name)S.user.name=S.profile.name;
+   save();render();toast("Profile save ho gayi ✓");
+ }
+});
+
+/* ---------- more ---------- */
+var MORE=[
+ ["school","school","School","Timings, teachers, holidays"],
+ ["tuitions","tuition","Tuitions","Saari tuition classes"],
+ ["study","study","Study Tracker","Focus timer, streak, report"],
+ ["marks","marks","Marks & Results","Percentage auto calculate"],
+ ["fees","fees","Fees & Expenses","Paid aur pending fees"],
+ ["calendar","calendar","Calendar","Events aur reminders"],
+ ["library","library","Library","Books aur reading progress"],
+ ["flashcards","cards","Flashcards","Revision cards"],
+ ["badges","badge","Achievements","Badges aur streaks"],
+ ["contact","contact","Contact","Social links aur number"]
+];
+function moreHTML(){
+ if(S.sub==="school")return institutionsHTML("School");
+ if(S.sub==="tuitions")return institutionsHTML("Tuition");
+ if(S.sub==="study")return studyHTML();
+ if(S.sub==="marks")return marksHTML();
+ if(S.sub==="fees")return feesHTML();
+ if(S.sub==="calendar")return calendarHTML();
+ if(S.sub==="library")return libraryHTML();
+ if(S.sub==="flashcards")return flashcardsHTML();
+ if(S.sub==="badges")return badgesHTML();
+ if(S.sub==="contact")return backHead("Contact")+contactLinksHTML()+'<div class="card"><h3>AS STUDIQ</h3><div class="sub">Your Student Life, Simplified.<br>Version 1.0 • Data sirf tumhare phone par save hota hai.</div></div>';
+ var h="<h1>"+t("more")+'</h1><div class="sub">School, tuition, fees, calendar aur bahut kuch.</div><div class="menuGrid">';
+ h+=MORE.map(function(m){return '<button class="menuTile" onclick="go(\'more\',\''+m[0]+'\')"><div class="ic">'+ICONS[m[1]]+"</div><b>"+m[2]+"</b><span>"+m[3]+"</span></button>";}).join("");
+ h+="</div>";
+ h+='<div class="card"><h3>Settings</h3>'
+  +'<div class="kv"><span>Theme</span><button class="mini" onclick="toggleTheme()">'+(S.theme==="dark"?"☀ Light":"☾ Dark")+"</button></div>"
+  +'<div class="kv"><span>Language / भाषा</span><button class="mini" onclick="toggleLang()">'+(S.lang==="hi"?"English":"हिंदी")+"</button></div>"
+  +'<div class="kv"><span>Daily Study Goal (min)</span><span><input type="number" value="'+(S.studyGoal||120)+'" style="width:84px;padding:7px" onchange="S.studyGoal=+this.value||120;save();render()"></span></div>'
+  +'<div class="kv"><span>Account</span><button class="mini" onclick="logout()">Logout</button></div>'
+  +'<div class="kv"><span>Saara data delete</span><button class="mini red" onclick="resetAll()">Reset</button></div></div>';
+ h+='<div class="card" style="text-align:center"><div class="logoWrap">'+logoSVG(64)+'</div><h3 style="margin-top:8px">AS STUDIQ</h3><div class="sub">Your Student Life, Simplified. • v1.0</div></div>';
+ return h;
+}
+function backHead(title){return '<div class="row" style="margin-top:6px"><button class="iconbtn" onclick="go(\'more\')">←</button><h1 style="margin:0">'+esc(title)+"</h1></div>";}
+function logout(){S.user.entered=false;save();render();}
+function resetAll(){if(confirm("Saara data delete ho jayega. Pakka?")){var keep={theme:S.theme,lang:S.lang};S=defaultState();S.theme=keep.theme;S.lang=keep.lang;save();render();}}
+
+function institutionsHTML(kind){
+ var h=backHead(kind==="School"?"School Management":"Tuition Management");
+ h+='<div class="sub">'+(kind==="School"?"School ki details, timings aur holidays.":"Har tuition ki alag details, timings aur holidays.")+"</div>";
+ var list=S.institutions.filter(function(i){return i.kind===kind;});
+ h+=list.length?list.map(function(i){
+   return itemCard("institutions",i,esc(i.name),
+     (i.teacher?"👩‍🏫 "+esc(i.teacher)+"<br>":"")+(i.subjects?"📚 "+esc(i.subjects)+"<br>":"")
+     +(i.timings?"🕐 "+esc(i.timings)+" ":"")+(i.days?"• "+esc(i.days):"")
+     +(i.address?"<br>📍 "+esc(i.address):"")+(i.holidays?"<br>🏖️ Holidays: "+esc(i.holidays):""));
+ }).join(""):emptyBox();
+ h+='<button class="btn" onclick="openInst(\''+kind+'\')">+ Add '+kind+"</button>";
+ return h;
+}
+function openInst(kind){openForm("institutions");var sel=document.querySelector('#cform select[name="kind"]');if(sel)sel.value=kind;}
+
+function studyHTML(){
+ var h=backHead("Study Tracker");
+ var mins=Math.floor(ui.timer.left/60),secs=ui.timer.left%60;
+ h+='<div class="card" style="text-align:center"><h3>Focus Timer 🍅</h3><div class="timer">'+String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0")+'</div>'
+  +'<input id="timerSubject" placeholder="Subject (e.g. Maths)" value="'+esc(ui.timer.subject)+'" style="margin-bottom:11px">'
+  +'<div class="chips" style="justify-content:center">'+[15,25,45,60].map(function(m){return '<button class="chip" onclick="setTimer('+m+')">'+m+" min</button>";}).join("")+"</div>"
+  +'<div class="grid2"><button class="btn" onclick="toggleTimer()">'+(ui.timer.running?"Pause":"Start Focus")+'</button><button class="btn ghost" onclick="finishTimer()">Finish & Save</button></div></div>';
+ var week=[],labels=["Su","Mo","Tu","We","Th","Fr","Sa"],max=1;
+ for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);
+   var iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+   var m=studyOn(iso);max=Math.max(max,m);week.push([labels[d.getDay()],m]);}
+ h+='<div class="card"><div class="row"><h3 class="grow">Weekly Report</h3><span class="tag">🔥 '+streak()+' day streak</span></div><div class="week">'
+  +week.map(function(w){return '<div class="col"><span>'+w[1]+'m</span><i style="height:'+Math.max(4,Math.round(w[1]/max*74))+'px"></i><span>'+w[0]+"</span></div>";}).join("")+"</div></div>";
+ var bySub={};S.study.forEach(function(s){bySub[s.subject]=(bySub[s.subject]||0)+(+s.minutes||0);});
+ var subs=Object.keys(bySub);
+ if(subs.length)h+='<div class="card"><h3>Subject-wise Study Time</h3>'+subs.map(function(s){return '<div class="kv"><span>'+esc(s)+"</span><b>"+bySub[s]+" min</b></div>";}).join("")+"</div>";
+ h+="<h2>Sessions</h2>";
+ var list=S.study.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,20);
+ h+=list.length?list.map(function(s){return itemCard("study",s,esc(s.subject)+" • "+(+s.minutes||0)+" min",fmtDate(s.date)+(s.chapters?" • Chapters: "+esc(s.chapters):""));}).join(""):emptyBox();
+ h+=addBtn("study","Add Study Session");
+ return h;
+}
+function setTimer(m){ui.timer.left=m*60;ui.timer.running=false;clearInterval(ui.timer.int);render();}
+function toggleTimer(){
+ var inp=document.getElementById("timerSubject");if(inp)ui.timer.subject=inp.value;
+ if(ui.timer.running){ui.timer.running=false;clearInterval(ui.timer.int);render();return;}
+ ui.timer.running=true;
+ ui.timer.int=setInterval(function(){
+   ui.timer.left--;
+   if(ui.timer.left<=0){ui.timer.left=0;ui.timer.running=false;clearInterval(ui.timer.int);toast("Focus session pura! 🎉 Save kar lo.");}
+   if(S.route==="more"&&S.sub==="study")render();
+ },1000);
+ render();
+}
+function finishTimer(){
+ var inp=document.getElementById("timerSubject");if(inp)ui.timer.subject=inp.value;
+ clearInterval(ui.timer.int);ui.timer.running=false;
+ var doneMin=Math.max(1,Math.round((25*60-ui.timer.left)/60));
+ S.study.push({id:uid(),subject:ui.timer.subject||"Self Study",date:todayISO(),minutes:String(doneMin),chapters:""});
+ ui.timer.left=25*60;save();render();toast(doneMin+" minute study save ho gayi ✓");
+}
+
+function marksHTML(){
+ var h=backHead("Marks & Results");
+ var byExam={};S.marks.forEach(function(m){if(!byExam[m.exam])byExam[m.exam]=[0,0];byExam[m.exam][0]+=+m.obtained||0;byExam[m.exam][1]+=+m.total||0;});
+ var exams=Object.keys(byExam);
+ if(exams.length)h+=exams.map(function(e){var o=byExam[e][0],tt=byExam[e][1],pct=tt?Math.round(o/tt*100):0;
+   return '<div class="card"><div class="row"><h3 class="grow">'+esc(e)+'</h3><b style="color:var(--blue2);font-size:19px">'+pct+'%</b></div><div class="sub">Total '+o+" / "+tt+'</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';}).join("");
+ h+=S.marks.length?S.marks.map(function(m){var pct=+m.total?Math.round(+m.obtained/+m.total*100):0;
+   return itemCard("marks",m,esc(m.subject)+" - "+esc(m.obtained)+"/"+esc(m.total),esc(m.exam)+' <span class="tag '+(pct>=75?"good":pct>=40?"warn":"bad")+'">'+pct+"%</span>");}).join(""):emptyBox();
+ h+=addBtn("marks","Add Marks");
+ return h;
+}
+
+function feesHTML(){
+ var h=backHead("Fees & Expenses");
+ var paid=S.fees.filter(function(f){return f.paid;}).reduce(function(a,f){return a+(+f.amount||0);},0);
+ var pend=S.fees.filter(function(f){return !f.paid;}).reduce(function(a,f){return a+(+f.amount||0);},0);
+ h+='<div class="grid2"><div class="stat"><div class="n">₹'+paid+'</div><div class="l">Paid</div></div><div class="stat"><div class="n">₹'+pend+'</div><div class="l">Pending</div></div></div>';
+ h+=S.fees.length?S.fees.map(function(f){
+   return itemCard("fees",f,esc(f.title)+" - ₹"+esc(f.amount),
+     '<span class="tag">'+esc(f.kind)+'</span> '+(f.paid?'<span class="tag good">Paid'+(f.paidDate?" "+fmtDate(f.paidDate):"")+"</span>":'<span class="tag warn">Pending'+(f.due?" • due "+fmtDate(f.due):"")+"</span>"));
+ }).join(""):emptyBox();
+ h+=addBtn("fees","Add Fee / Expense");
+ return h;
+}
+
+function calendarHTML(){
+ var h=backHead("Calendar & Reminders");
+ var base=new Date();base.setDate(1);base.setMonth(base.getMonth()+ui.calOffset);
+ var y=base.getFullYear(),mo=base.getMonth();
+ var firstDow=(new Date(y,mo,1).getDay()+6)%7,daysIn=new Date(y,mo+1,0).getDate();
+ var marked={};
+ S.events.forEach(function(e){marked[e.date]=1;});
+ pendingHW().forEach(function(x){if(x.due)marked[x.due]=1;});
+ S.exams.forEach(function(e){if(e.date)marked[e.date]=1;});
+ h+='<div class="card"><div class="row"><button class="iconbtn" onclick="ui.calOffset--;render()">‹</button><h3 class="grow" style="text-align:center">'
+  +base.toLocaleDateString(S.lang==="hi"?"hi-IN":"en-IN",{month:"long",year:"numeric"})
+  +'</h3><button class="iconbtn" onclick="ui.calOffset++;render()">›</button></div><div class="cal">'
+  +["Mo","Tu","We","Th","Fr","Sa","Su"].map(function(d){return '<div class="dow">'+d+"</div>";}).join("");
+ for(var i=0;i<firstDow;i++)h+='<div class="day blank"></div>';
+ for(var d=1;d<=daysIn;d++){
+   var iso=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+   h+='<div class="day'+(iso===todayISO()?" today":"")+'">'+d+(marked[iso]?'<div class="dot"></div>':"")+"</div>";
+ }
+ h+="</div><div class='sub'>● Homework deadline / exam / event</div></div>";
+ var up=[];
+ S.events.forEach(function(e){if(daysUntil(e.date)>=0)up.push([e.date,"📌 "+e.title+" ("+e.type+")"]);});
+ pendingHW().forEach(function(x){if(x.due&&daysUntil(x.due)>=0)up.push([x.due,"📝 Homework: "+x.title]);});
+ S.exams.forEach(function(e){if(e.date&&daysUntil(e.date)>=0)up.push([e.date,"🎓 Exam: "+e.name+" - "+e.subject]);});
+ up.sort(function(a,b){return a[0]<b[0]?-1:1;});
+ h+="<h2>Upcoming</h2>"+(up.length?up.slice(0,15).map(function(u){return '<div class="item"><span class="tag">'+fmtDate(u[0])+'</span><div class="grow"><h3>'+esc(u[1])+"</h3></div></div>";}).join(""):emptyBox());
+ h+="<h2>Events & Reminders</h2>";
+ h+=S.events.length?S.events.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(e){
+   return itemCard("events",e,esc(e.title),fmtDate(e.date)+' <span class="tag">'+esc(e.type)+"</span>"+(e.note?"<br>"+esc(e.note):""));}).join(""):emptyBox();
+ h+=addBtn("events","Add Event / Reminder");
+ return h;
+}
+
+function libraryHTML(){
+ var h=backHead("Student Library");
+ h+=searchBox("Search books...");
+ var list=S.library.filter(matchQ);
+ h+=list.length?list.map(function(b){var prog=Math.min(100,+b.progress||0);
+   return '<div class="card"><div class="row"><div class="grow"><h3>'+esc(b.title)+'</h3><div class="sub">'+(b.author?"by "+esc(b.author)+" • ":"")+esc(b.kind)+(b.due&&b.status==="Borrowed"?" • Return "+fmtDate(b.due):"")+'</div></div>'
+   +'<span class="tag '+(b.status==="Borrowed"?"warn":b.status==="Returned"?"good":"")+'">'+esc(b.status)+"</span></div>"
+   +'<div class="bar"><i style="width:'+prog+'%"></i></div><div class="sub" style="margin-top:5px">Reading progress '+prog+"%</div>"
+   +'<div class="row" style="margin-top:11px"><button class="btn small ghost" onclick="openForm(\'library\',\''+b.id+'\')">'+t("edit")+'</button><button class="btn small danger" onclick="delItem(\'library\',\''+b.id+'\')">'+t("del")+"</button></div></div>";
+ }).join(""):emptyBox();
+ h+=addBtn("library","Add Book / Material");
+ return h;
+}
+
+function flashcardsHTML(){
+ var h=backHead("Flashcards");
+ if(S.flashcards.length){
+   if(ui.cardIdx>=S.flashcards.length)ui.cardIdx=0;
+   var c=S.flashcards[ui.cardIdx];
+   h+='<div class="card flash" onclick="ui.cardFlip=!ui.cardFlip;render()"><span class="tag">'+esc(c.subject||"General")+" • "+(ui.cardIdx+1)+"/"+S.flashcards.length+'</span><div class="big" style="margin-top:14px">'
+    +esc(ui.cardFlip?c.back:c.front)+'</div><div class="sub" style="margin-top:14px">'+(ui.cardFlip?"Answer":"Tap karke answer dekho")+"</div></div>";
+   h+='<div class="grid2"><button class="btn ghost" onclick="ui.cardIdx=(ui.cardIdx-1+S.flashcards.length)%S.flashcards.length;ui.cardFlip=false;render()">← Previous</button>'
+    +'<button class="btn" onclick="ui.cardIdx=(ui.cardIdx+1)%S.flashcards.length;ui.cardFlip=false;render()">Next →</button></div>';
+ }else h+=emptyBox();
+ h+="<h2>All Cards</h2>"+S.flashcards.map(function(c){return itemCard("flashcards",c,esc(c.front),esc(c.subject)+" • "+esc(c.back));}).join("");
+ h+=addBtn("flashcards","Add Flashcard");
+ return h;
+}
+
+function badgesHTML(){
+ var h=backHead("Achievements");
+ h+='<div class="card" style="text-align:center"><div style="font-size:40px">🔥</div><h3>'+streak()+' Day Study Streak</h3><div class="sub">Roz padhai karke streak badhao!</div></div>';
+ h+=badges().map(function(b){
+   return '<div class="item" style="opacity:'+(b[2]?1:.55)+'"><div style="font-size:27px">'+(b[2]?"🏅":"🔒")+'</div><div class="grow"><h3>'+esc(b[0])+'</h3><div class="sub">'+esc(b[1])+"</div></div>"+(b[2]?'<span class="tag good">Unlocked</span>':"")+"</div>";
+ }).join("");
+ return h;
+}
+
+/* ---------- search & quick add ---------- */
+function openSearch(){
+ document.body.insertAdjacentHTML("beforeend",'<div class="overlay" id="ov"><div class="sheet"><h2>Search</h2><input id="gq" placeholder="Homework, notes, exams, books..." oninput="globalSearch(this.value)"><div id="gresults" style="margin-top:12px"></div><div style="height:12px"></div><button class="btn ghost" onclick="closeOverlay()">'+t("cancel")+"</button></div></div>");
+ document.getElementById("gq").focus();
+}
+function globalSearch(q){
+ q=q.toLowerCase().trim();var box=document.getElementById("gresults");if(!q){box.innerHTML="";return;}
+ var routes={homework:"homework",notes:"notes",exams:"exams",slots:"timetable",attendance:"attendance"};
+ var out=[];
+ Object.keys(COLS).forEach(function(col){
+   S[col].forEach(function(it){
+     if(JSON.stringify(it).toLowerCase().indexOf(q)>=0){
+       var title=it.title||it.name||it.subject||it.front||col;
+       var route=routes[col]||"more",sub=routes[col]?"":({institutions:"school",study:"study",marks:"marks",fees:"fees",events:"calendar",library:"library",flashcards:"flashcards",todos:""}[col]||"");
+       out.push('<button class="linkRow" style="width:100%;text-align:left" onclick="closeOverlay();go(\''+route+"','"+sub+'\')"><b>'+esc(title)+'</b><span>'+esc(col)+"</span></button>");
+     }
+   });
+ });
+ box.innerHTML=out.length?out.slice(0,20).join(""):'<div class="empty">Kuch nahi mila.</div>';
+}
+function openQuickAdd(){
+ var opts=[["homework","📝 Homework"],["notes","✏️ Note"],["todos","✅ To-Do"],["exams","🎓 Exam"],["study","⏱️ Study Session"],["events","📌 Reminder"],["flashcards","🃏 Flashcard"],["slots","🗓️ Timetable Slot"]];
+ document.body.insertAdjacentHTML("beforeend",'<div class="overlay" id="ov"><div class="sheet"><h2>'+t("quickAdd")+'</h2><div class="menuGrid">'
+  +opts.map(function(o){return '<button class="menuTile" onclick="closeOverlay();openForm(\''+o[0]+'\')"><b>'+o[1]+"</b></button>";}).join("")
+  +'</div><button class="btn ghost" onclick="closeOverlay()">'+t("cancel")+"</button></div></div>");
+}
+
+render();
+</script>
+</body>
+</html>
