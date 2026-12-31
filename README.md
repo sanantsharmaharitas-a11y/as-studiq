@@ -25,3 +25,7 @@ AS STUDIQ is an all-in-one student life management app by Anant Sharma, Meerut.
 - Facebook: https://www.facebook.com/share/18iYzmSJ9c/?mibextid=wwXIfr
 
 Made by Anant Sharma.
+
+## Direct links
+- Web app (permanent): https://sanantsharmaharitas-a11y.github.io/as-studiq/
+- Android APK download (permanent): https://github.com/sanantsharmaharitas-a11y/as-studiq/raw/main/AS-STUDIQ.apk
